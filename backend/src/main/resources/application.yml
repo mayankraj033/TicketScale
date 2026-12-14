@@ -1,0 +1,50 @@
+server:
+  port: 8080
+  error:
+    include-message: never
+spring:
+  threads:
+    virtual:
+      enabled: true
+  datasource:
+    url: ${DATABASE_URL:jdbc:postgresql://localhost:5432/ticketscale}
+    username: ${DB_USER:ticketscale}
+    password: ${DB_PASSWORD:ticketscale}
+    hikari:
+      maximum-pool-size: 16
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+      timeout: 2s
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP:localhost:9092}
+    producer:
+      acks: all
+      properties:
+        enable.idempotence: true
+        delivery.timeout.ms: 10000
+        request.timeout.ms: 5000
+    consumer:
+      group-id: ticketscale-projection-v3
+      auto-offset-reset: earliest
+      enable-auto-commit: false
+    listener:
+      ack-mode: record
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,prometheus
+  endpoint:
+    health:
+      show-details: never
+  metrics:
+    tags:
+      application: ticketscale
+    distribution:
+      percentiles-histogram:
+        http.server.requests: true
+ticketscale:
+  jwt-secret: ${JWT_SECRET:local-development-only-change-this-secret-1234567890}
+  hold-seconds: ${HOLD_SECONDS:120}
