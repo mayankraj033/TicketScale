@@ -1,0 +1,11 @@
+{
+  "attempts": 1000,
+  "max_client_workers": 100,
+  "successful_holds": 1,
+  "expected_conflicts": 999,
+  "duplicate_bookings": 0,
+  "p95_hold_ms": 2135.96,
+  "mean_hold_ms": 954.42,
+  "kafka_projection": "observed",
+  "checks": "passed"
+}
